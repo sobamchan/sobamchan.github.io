@@ -63,3 +63,9 @@ title: "gallery"
   - sintra
 - https://i.imgur.com/aAMEvP1.jpg
   - sintra
+- https://i.imgur.com/CuLWqQ8.jpg
+  - dubrovnik
+- https://i.imgur.com/7m86nl9.jpg
+  - paris
+- https://i.imgur.com/3YrAlYI.jpeg
+  - paris
