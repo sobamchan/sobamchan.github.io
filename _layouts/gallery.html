@@ -1,0 +1,119 @@
+---
+layout: default
+---
+
+<div class="gallery-src">{{ content }}</div>
+
+<style>
+  /* gallery grid (responsive masonry, keeps original aspect ratio) */
+  .gallery-grid {
+    columns: 220px;
+    column-gap: 12px;
+  }
+  .gallery-grid figure {
+    margin: 0 0 12px;
+    break-inside: avoid;
+    cursor: zoom-in;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* lightbox (click to enlarge, caption below) */
+  .gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 1000;
+    cursor: zoom-out;
+  }
+  .gallery-lightbox[hidden] {
+    display: none;
+  }
+  .gallery-lightbox img {
+    max-width: min(1000px, 92vw);
+    max-height: 80vh;
+    object-fit: contain;
+  }
+  .gallery-lightbox-caption {
+    color: #fff;
+    margin-top: 12px;
+    text-align: center;
+    max-width: 92vw;
+  }
+</style>
+
+<script>
+  (function () {
+    var src = document.querySelector(".gallery-src");
+    if (!src) return;
+
+    // each top-level list item is an image url; an optional nested list item is its comment
+    var items = src.querySelectorAll(":scope > ul > li");
+    var grid = document.createElement("div");
+    grid.className = "gallery-grid";
+
+    items.forEach(function (li) {
+      var nested = li.querySelector(":scope > ul");
+      var caption = nested ? nested.textContent.trim() : "";
+      var url = "";
+      li.childNodes.forEach(function (node) {
+        if (node === nested || url) return;
+        if (node.nodeType === 1) {
+          var a = node.tagName === "A" ? node : node.querySelector("a");
+          url = (a ? a.getAttribute("href") : node.textContent).trim();
+        } else {
+          url = node.textContent.trim();
+        }
+      });
+      if (!url) return;
+
+      var fig = document.createElement("figure");
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = caption;
+      img.loading = "lazy";
+      fig.appendChild(img);
+      fig.addEventListener("click", function () {
+        openLightbox(url, caption);
+      });
+      grid.appendChild(fig);
+    });
+
+    var lightbox = document.createElement("div");
+    lightbox.className = "gallery-lightbox";
+    lightbox.hidden = true;
+    var lbImg = document.createElement("img");
+    var lbCaption = document.createElement("div");
+    lbCaption.className = "gallery-lightbox-caption";
+    lightbox.appendChild(lbImg);
+    lightbox.appendChild(lbCaption);
+
+    function openLightbox(url, caption) {
+      lbImg.src = url;
+      lbImg.alt = caption;
+      lbCaption.textContent = caption;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lbImg.src = "";
+      document.body.style.overflow = "";
+    }
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    src.style.display = "none"; // hide the raw list once the grid is built
+    src.parentNode.insertBefore(grid, src);
+    document.body.appendChild(lightbox);
+  })();
+</script>
