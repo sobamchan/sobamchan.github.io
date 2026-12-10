@@ -69,3 +69,5 @@ title: "gallery"
   - paris
 - https://i.imgur.com/3YrAlYI.jpeg
   - paris
+- https://i.imgur.com/S05g4zc.jpg
+  - edinburgh
