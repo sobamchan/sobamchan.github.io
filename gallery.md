@@ -4,10 +4,62 @@ title: "gallery"
 ---
 
 - https://i.imgur.com/NMhZnNu.jpg
-  - [london](https://sotaro.io/travel/2023-07-29-london)
+  - london
 - https://i.imgur.com/fJBH5Es.jpeg
-  - [dublin](https://sotaro.io/travel/2026-09-30-dublin)
+  - dublin
 - https://i.imgur.com/vE8vgL1.jpeg
-  - [neuschwanstein](https://sotaro.io/travel/2026-09-04-neuschwanstein)
+  - neuschwanstein
 - https://i.imgur.com/SExfkSv.jpg
   - hamburg
+- https://i.imgur.com/fKJnSaC.jpeg
+  - athens
+- https://i.imgur.com/QVew6lJ.jpeg
+  - napoli
+- https://i.imgur.com/gi4jstr.jpeg
+  - napoli
+- https://i.imgur.com/xcMFU0a.jpeg
+  - rome
+- https://i.imgur.com/kS7ozpl.jpg
+  - mont saint michel
+- https://i.imgur.com/xqWwXGp.jpg
+  - ayutthaya
+- https://i.imgur.com/veKko1R.jpg
+  - siem reap
+- https://i.imgur.com/Z9ew5bj.jpg
+  - siem reap
+- https://i.imgur.com/izabiH9.jpg
+  - bangkok
+- https://i.imgur.com/pUdsNAo.jpg
+  - bangkok
+- https://i.imgur.com/oSh6Tsy.jpg
+  - mexico city
+- https://i.imgur.com/nyn3QVJ.jpg
+  - hierve el agua
+- https://i.imgur.com/uUvp3ZI.jpg
+  - monte alban
+- https://i.imgur.com/eQNXLZ9.jpg
+  - dresden
+- https://i.imgur.com/0NAXaoZ.jpg
+  - dresden
+- https://i.imgur.com/TPQztpc.jpg
+  - munich
+- https://i.imgur.com/cqXOA2J.jpg
+  - munich
+- https://i.imgur.com/pbFa3bQ.jpg
+  - oxford
+- https://i.imgur.com/P2JqjZq.jpg
+  - edinburgh
+- https://i.imgur.com/TWeJQrb.jpg
+  - edinburgh
+- https://i.imgur.com/DK1Jzlk.jpg
+  - porto
+- https://i.imgur.com/gSvorYS.jpg
+  - porto
+- https://i.imgur.com/Ibx8hbF.jpg
+  - porto
+- https://i.imgur.com/QjLOJhU.jpg
+  - sintra
+- https://i.imgur.com/GRECGWs.jpg
+  - sintra
+- https://i.imgur.com/aAMEvP1.jpg
+  - sintra
