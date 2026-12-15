@@ -19,6 +19,8 @@ layout: default
     width: 100%;
     height: auto;
     display: block;
+    min-height: 120px; /* placeholder box until the real src is assigned */
+    background: #eee;
   }
   /* lightbox (click to enlarge, caption below) */
   .gallery-lightbox {
@@ -59,6 +61,19 @@ layout: default
     var grid = document.createElement("div");
     grid.className = "gallery-grid";
 
+    // Assign img.src only when the image scrolls near the viewport.
+    // Native loading="lazy" is unreliable inside CSS multi-column layouts
+    // (columns: 220px), where all images tend to load at once.
+    var lazyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var img = entry.target;
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+        lazyObserver.unobserve(img);
+      });
+    }, { rootMargin: "800px 0px" });
+
     items.forEach(function (li) {
       var nested = li.querySelector(":scope > ul");
       var caption = nested ? nested.textContent.trim() : "";
@@ -76,10 +91,12 @@ layout: default
 
       var fig = document.createElement("figure");
       var img = document.createElement("img");
-      img.src = url;
       img.alt = caption;
-      img.loading = "lazy";
+      img.loading = "lazy"; // set before src so it takes effect when src is assigned
+      img.decoding = "async";
+      img.dataset.src = url; // real src assigned by lazyObserver when near viewport
       fig.appendChild(img);
+      lazyObserver.observe(img);
       fig.addEventListener("click", function () {
         openLightbox(url, caption);
       });
