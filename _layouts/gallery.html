@@ -72,7 +72,10 @@ layout: default
         img.removeAttribute("data-src");
         lazyObserver.unobserve(img);
       });
-    }, { rootMargin: "800px 0px" });
+    // NOTE: keep this small. The grid is only ~1500px tall (3 columns x 34
+    // placeholder boxes), so a margin >= ~600px makes every image intersect
+    // on load and defeats lazy loading entirely.
+    }, { rootMargin: "200px 0px" });
 
     items.forEach(function (li) {
       var nested = li.querySelector(":scope > ul");
